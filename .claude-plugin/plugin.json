@@ -1,0 +1,7 @@
+{
+  "name": "done-chime",
+  "version": "1.0.0",
+  "description": "Plays a chime (and vibrates) when a run finishes or waits for the user.",
+  "author": { "name": "Harness" },
+  "hooks": "./hooks/hooks.json"
+}

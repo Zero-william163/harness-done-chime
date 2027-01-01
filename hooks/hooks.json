@@ -1,0 +1,14 @@
+{
+  "description": "Chime when a run finishes or needs the user",
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
+    ],
+    "Notification": [
+      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
+    ],
+    "PermissionRequest": [
+      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
+    ]
+  }
+}
