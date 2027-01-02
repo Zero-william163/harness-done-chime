@@ -1,9 +1,13 @@
 # done-chime
 
-AndroidHarness / Claude Code plugin: plays a chime (and asks the phone to vibrate) when a run finishes or needs the user.
+AndroidHarness / Claude Code plugin: plays a chime (and asks the phone to vibrate) whenever a run finishes, hands control back to the user, or stops unexpectedly.
 
-- `Stop` hook: fires when the agent finishes a turn.
-- `Notification` hook: fires when the agent is waiting for the user's input or permission.
-- `PermissionRequest` hook: fires when an approval card is shown.
+Subscribed events:
+- `Stop` — turn finished
+- `Notification` / `PermissionRequest` — waiting for the user or approval
+- `PreToolUse` (`ask_user`) — a choice card is shown
+- `PostToolUseFailure` — a tool failed
+- `SessionEnd` — session ended (including an interrupted/abnormal end)
+- `SubagentStop` — a subagent stopped
 
-The commands in `hooks/hook.sh` call the local chime script and log every event to `/storage/emulated/0/ai works/tmp/chime/hook-events.log`.
+All events call `sh "$CLAUDE_PLUGIN_ROOT/hooks/hook.sh"`, which logs to `/storage/emulated/0/ai works/tmp/chime/hook-events.log` and triggers the local chime script.

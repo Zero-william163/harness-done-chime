@@ -1,5 +1,5 @@
 {
-  "description": "Chime when a run finishes or needs the user",
+  "description": "Chime when a run finishes, needs the user, or stops unexpectedly",
   "hooks": {
     "Stop": [
       { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
@@ -12,6 +12,15 @@
     ],
     "PreToolUse": [
       { "matcher": "ask_user", "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
+    ],
+    "PostToolUseFailure": [
+      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
+    ],
+    "SubagentStop": [
+      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PLUGIN_ROOT/hooks/hook.sh\"" } ] }
     ]
   }
 }
